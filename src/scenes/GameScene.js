@@ -121,7 +121,7 @@ class GameScene extends Phaser.Scene {
 
   startSpawning() {
     this.spawnTimer = this.time.addEvent({
-      delay: 1200,
+      delay: CONFIG.SPAWN_DELAY_BASE,
       callback: this.spawnEnemy,
       callbackScope: this,
       loop: true,
@@ -161,10 +161,10 @@ class GameScene extends Phaser.Scene {
     const enemy = {
       typeName,
       type,
-      hp: type.hp * (1 + (this.wave - 1) * 0.15),
-      maxHp: type.hp * (1 + (this.wave - 1) * 0.15),
+      hp: type.hp * (1 + (this.wave - 1) * CONFIG.ENEMY_HP_WAVE_SCALE),
+      maxHp: type.hp * (1 + (this.wave - 1) * CONFIG.ENEMY_HP_WAVE_SCALE),
       x, y,
-      speed: type.speed * (1 + (this.wave - 1) * 0.08),
+      speed: type.speed * (1 + (this.wave - 1) * CONFIG.ENEMY_SPEED_WAVE_SCALE),
       sprite: this.add.circle(x, y, type.size, type.color, 1).setDepth(5),
       reachedCore: false,
     };
@@ -242,7 +242,7 @@ class GameScene extends Phaser.Scene {
         if (enemy.hp <= 0) {
           toRemove.push(enemy);
           killCount++;
-          if (this.stats.resonance) cooldownRefund += 50;
+          if (this.stats.resonance) cooldownRefund += CONFIG.RESONANCE_REFUND_MS;
         } else {
           // Flash hit on multi-hp enemies
           this.tweens.add({ targets: enemy.sprite, alpha: 0.2, duration: 80, yoyo: true });
@@ -287,7 +287,7 @@ class GameScene extends Phaser.Scene {
     }
 
     this.spawnEssenceOrb(enemy.x, enemy.y, essenceGained);
-    this.score += type.score + (this.wave - 1) * 5;
+    this.score += type.score + (this.wave - 1) * CONFIG.ENEMY_SCORE_WAVE_BONUS;
     this.scoreText.setText(`SCORE: ${this.score}`);
     this.createExplosion(enemy.x, enemy.y, type.color);
 
@@ -379,12 +379,12 @@ class GameScene extends Phaser.Scene {
     }
 
     // Wave advancement every 30 seconds
-    if (this.waveTimer >= 30) {
+    if (this.waveTimer >= CONFIG.WAVE_DURATION) {
       this.waveTimer = 0;
       this.wave++;
       this.waveText.setText(`WAVE ${this.wave}`);
       // Increase spawn speed each wave
-      const newDelay = Math.max(350, 1200 - (this.wave - 1) * 80);
+      const newDelay = Math.max(CONFIG.SPAWN_DELAY_MIN, CONFIG.SPAWN_DELAY_BASE - (this.wave - 1) * CONFIG.SPAWN_DELAY_STEP);
       this.spawnTimer.delay = newDelay;
       this.spawnTimer.reset({
         delay: newDelay,
@@ -479,8 +479,8 @@ class GameScene extends Phaser.Scene {
         orb.sprite.setPosition(orb.x, orb.y);
       }
 
-      if (dist < 35 || orb.age > 8) {
-        if (dist < 35) this.collectEssence(orb.amount);
+      if (dist < CONFIG.ESSENCE_COLLECT_DIST || orb.age > CONFIG.ESSENCE_ORB_LIFETIME) {
+        if (dist < CONFIG.ESSENCE_COLLECT_DIST) this.collectEssence(orb.amount);
         toRemove.push(i);
         orb.sprite.destroy();
       }

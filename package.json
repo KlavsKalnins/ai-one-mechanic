@@ -1,0 +1,12 @@
+{
+  "name": "ai-one-mechanic",
+  "version": "1.0.0",
+  "description": "VOID PULSE - a hyper-casual one-tap browser game built with Phaser.js 3",
+  "main": "index.html",
+  "scripts": {
+    "start": "python3 -m http.server 8080"
+  },
+  "dependencies": {
+    "phaser": "^3.70.0"
+  }
+}

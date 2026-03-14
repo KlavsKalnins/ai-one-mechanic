@@ -54,7 +54,7 @@ class CraftingSystem {
 
     return {
       pulseRadius: CONFIG.PULSE_RADIUS_BASE * pulseRadiusMultiplier,
-      cooldown: CONFIG.COOLDOWN_BASE * Math.max(0.3, cooldownMultiplier),
+      cooldown: CONFIG.COOLDOWN_BASE * Math.max(CONFIG.MIN_COOLDOWN_MULTIPLIER, cooldownMultiplier),
       extraLives,
       magnetRadius,
       chainReaction,

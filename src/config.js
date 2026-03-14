@@ -3,6 +3,19 @@ const CONFIG = {
   HEIGHT: 854,
   COOLDOWN_BASE: 1800,
   PULSE_RADIUS_BASE: 160,
+  MIN_COOLDOWN_MULTIPLIER: 0.3,
+  // Wave balancing
+  WAVE_DURATION: 30,          // seconds per wave
+  SPAWN_DELAY_BASE: 1200,     // ms between spawns at wave 1
+  SPAWN_DELAY_MIN: 350,       // ms floor for spawn delay
+  SPAWN_DELAY_STEP: 80,       // ms reduction per wave
+  ENEMY_SPEED_WAVE_SCALE: 0.08,  // speed multiplier per wave
+  ENEMY_HP_WAVE_SCALE: 0.15,     // HP multiplier per wave
+  ENEMY_SCORE_WAVE_BONUS: 5,     // bonus score per wave
+  // Gameplay
+  RESONANCE_REFUND_MS: 50,    // cooldown refund per kill when Resonance is active
+  ESSENCE_COLLECT_DIST: 35,   // px distance from core to auto-collect orb
+  ESSENCE_ORB_LIFETIME: 8,    // seconds before uncollected orb vanishes
   ENEMY_TYPES: {
     DRIFT: { color: 0x8888ff, speed: 55, hp: 1, essence: 1, size: 6, score: 10 },
     SPARK: { color: 0x44ddff, speed: 110, hp: 1, essence: 2, size: 5, score: 15 },
